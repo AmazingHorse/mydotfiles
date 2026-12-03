@@ -54,7 +54,7 @@ bun = "1.3"
 # Drives php<major.minor>-* package names; patch floats like other apt installs.
 php = "8.4"
 # renovate: datasource=npm depName=@oh-my-pi/pi-coding-agent
-omp = "18.13.2"
+omp = "18.22.2"
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide
 zoxide = "0.10.0"
 # renovate: datasource=github-releases depName=BurntSushi/ripgrep
