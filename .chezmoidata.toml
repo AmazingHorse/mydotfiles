@@ -58,7 +58,7 @@ omp = "18.13.2"
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide
 zoxide = "0.10.0"
 # renovate: datasource=github-releases depName=BurntSushi/ripgrep
-ripgrep = "15.2.0"
+ripgrep = "16.0.0"
 # renovate: datasource=github-releases depName=sharkdp/fd
 fd = "10.4.2"
 # renovate: datasource=github-releases depName=dandavison/delta
