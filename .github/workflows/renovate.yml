@@ -9,6 +9,8 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  # renovate/stability-days commit status (minimumReleaseAge)
+  statuses: write
 
 jobs:
   renovate:
