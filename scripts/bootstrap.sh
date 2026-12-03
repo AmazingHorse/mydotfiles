@@ -6,7 +6,7 @@ SCRIPT_DIRECTORY="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIRECTORY}/.." && pwd)"
 RUN_SETUP_SSH=0
 # renovate: datasource=github-releases depName=twpayne/chezmoi
-DEFAULT_CHEZMOI_VERSION='2.71.1'
+DEFAULT_CHEZMOI_VERSION='2.74.2'
 
 for argument in "$@"; do
     case "$argument" in
