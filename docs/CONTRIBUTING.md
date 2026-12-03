@@ -49,6 +49,20 @@ Self-hosted via `.github/workflows/renovate.yml` (every 4h +
 **Manual step — `RENOVATE_TOKEN` secret (required for automerge):** PRs
 authored by `GITHUB_TOKEN` never trigger `pull_request` workflows, so the
 required check would never run and auto-merge never fires. Create a PAT
-(classic `repo` scope, or fine-grained with Contents + Pull requests
-read/write on this repo) and add it as the `RENOVATE_TOKEN` repository
-secret. Until then, dependency PRs merge manually.
+(classic `repo` scope, or fine-grained with Contents, Pull requests,
+Issues, Workflows, and Commit statuses read/write on this repo) and add
+it as the `RENOVATE_TOKEN` repository secret. Issues access updates the
+Dependency Dashboard; Workflows access is required to bump pinned action
+versions. Until then, dependency PRs merge manually.
+
+**Dep chores workflow:** most weeks nothing — the grouped non-major PR
+automerges on green CI. When a chore is needed:
+
+1. Open the Dependency Dashboard issue to see queued/pending updates.
+2. Review and merge major PRs individually (pins are bumped in
+   `.chezmoidata.toml` — spot-check the diff).
+3. Merged PRs can conflict sibling Renovate PRs; they self-heal on the
+   next run. To force it, tick the PR's rebase/retry checkbox or run
+   `gh workflow run renovate.yml`.
+4. After merging pin bumps, run `just apply` to roll the new versions
+   onto the machine.
