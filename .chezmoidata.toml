@@ -97,6 +97,10 @@ age = "1.2.1"
 awscli = "2.42.4"
 # renovate: datasource=github-releases depName=hadolint/hadolint
 hadolint = "2.12.0"
+# renovate: datasource=github-releases depName=wagoodman/dive
+dive = "0.13.1"
+# renovate: datasource=github-releases depName=docker/cli
+docker_cli = "29.10.1"
 
 # Project template defaults consumed by global just recipes.
 [templates]

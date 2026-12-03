@@ -41,6 +41,8 @@ bun = "{{ .packages.bun }}"
 {{ end -}}
 {{ if and .toolsets.containers (eq .chezmoi.os "linux") -}}
 "aqua:hadolint/hadolint" = "{{ .packages.hadolint }}"
+"aqua:wagoodman/dive" = "{{ .packages.dive }}"
+"aqua:docker/cli" = "{{ .packages.docker_cli }}"
 {{ end -}}
 {{ if .toolsets.rust -}}
 rust = "stable"

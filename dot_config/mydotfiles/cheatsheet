@@ -24,7 +24,8 @@ Tool versions & runtimes (mise)
   Global pins: python, node, bun, omp, copier, rg, fd, delta, zoxide,
                just, uv, yq, fnox, rbw (Linux) / bw (Win), betterleaks
   Toolsets (Linux only, default on for workstation): infra (tofu, kubectl, aws),
-               containers (hadolint), rust — per-machine ~/.config/chezmoi/chezmoi.toml
+               containers (docker engine+compose via apt; dive, docker cli,
+               hadolint via mise), rust — per-machine ~/.config/chezmoi/chezmoi.toml
   Profiles: workstation (default), server (no AI tools), ephemeral (containers)
 
 Repo task runner (just) — from mydotfiles checkout

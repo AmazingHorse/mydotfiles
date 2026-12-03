@@ -34,7 +34,7 @@
 {{- else if hasKey . "toolset_containers" -}}
 {{-   $toolsetContainers = get . "toolset_containers" -}}
 {{- else if $workstationToolsets -}}
-{{-   $toolsetContainers = promptBoolOnce $toolsets "containers" "Container tools (podman/docker/hadolint)" true -}}
+{{-   $toolsetContainers = promptBoolOnce $toolsets "containers" "Container tools (docker engine/dive/hadolint)" true -}}
 {{- end -}}
 {{- if hasKey $toolsets "rust" -}}
 {{-   $toolsetRust = get $toolsets "rust" -}}

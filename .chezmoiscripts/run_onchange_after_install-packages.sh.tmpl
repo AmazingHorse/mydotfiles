@@ -180,6 +180,20 @@ ensure_php_toolset() {
     echo "PHP ${installed_php_version} installed (composer + pecl available)"
 }
 
+ensure_container_engine() {
+    # The engine is a system service (dockerd + containerd + runc); it floats
+    # with apt like other OS packages. Client/analysis tools pin via mise.
+    sudo apt-get install -y \
+        docker.io \
+        docker-buildx \
+        docker-compose-v2
+
+    if ! id -nG "${USER}" | tr ' ' '\n' | grep -qx 'docker'; then
+        sudo usermod -aG docker "${USER}"
+        echo "Added ${USER} to the docker group; re-login (or 'newgrp docker') to pick it up."
+    fi
+}
+
 download_with_retries() {
     local destination_path="$1"
     local source_url="$2"
@@ -469,6 +483,9 @@ ensure_pinned_oh_my_posh
 ensure_pinned_cli_tools
 {{ if .toolsets.php -}}
 ensure_php_toolset
+{{ end -}}
+{{ if .toolsets.containers -}}
+ensure_container_engine
 {{ end -}}
 {{ if ne .profile "server" -}}
 ensure_agy

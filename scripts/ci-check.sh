@@ -158,7 +158,12 @@ linux_mise_config="${render_directory}/mise-config-linux.toml"
 chezmoi execute-template --file --source="${repository_root}" \
     --override-data "${native_linux_override}" \
     "${repository_root}/dot_config/mise/config.toml.tmpl" > "${linux_mise_config}"
-for mise_tool in 'aqua:aws/aws-cli' 'aqua:hadolint/hadolint' 'aqua:helm/helm'; do
+for mise_tool in \
+    'aqua:aws/aws-cli' \
+    'aqua:hadolint/hadolint' \
+    'aqua:wagoodman/dive' \
+    'aqua:docker/cli' \
+    'aqua:helm/helm'; do
     if ! grep -q "${mise_tool}" "${linux_mise_config}"; then
         echo "Linux mise config does not render ${mise_tool}" >&2
         exit 1
@@ -168,7 +173,12 @@ windows_mise_config="${render_directory}/mise-config-windows.toml"
 chezmoi execute-template --file --source="${repository_root}" \
     --override-data "${windows_override}" \
     "${repository_root}/dot_config/mise/config.toml.tmpl" > "${windows_mise_config}"
-for mise_tool in 'aqua:aws/aws-cli' 'aqua:hadolint/hadolint' 'aqua:helm/helm'; do
+for mise_tool in \
+    'aqua:aws/aws-cli' \
+    'aqua:hadolint/hadolint' \
+    'aqua:wagoodman/dive' \
+    'aqua:docker/cli' \
+    'aqua:helm/helm'; do
     if grep -q "${mise_tool}" "${windows_mise_config}"; then
         echo "Windows mise config unexpectedly renders ${mise_tool}" >&2
         exit 1
