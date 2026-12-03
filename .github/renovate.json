@@ -6,6 +6,7 @@
   ],
   "semanticCommits": "enabled",
   "minimumReleaseAge": "7 days",
+  "prHourlyLimit": 6,
   "labels": [
     "dependencies"
   ],
