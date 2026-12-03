@@ -22,9 +22,9 @@
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": [
-        "^\\.chezmoidata\\.toml$",
-        "^bootstrap\\.sh$"
+      "managerFilePatterns": [
+        "/^\\.chezmoidata\\.toml$/",
+        "/(^|/)bootstrap\\.sh$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[a-z-]+?)(?: depName=(?<depName>[^\\s]+?))(?: versioning=(?<versioning>[^\\s]+?))?(?: extractVersion=(?<extractVersion>[^\\s]+?))?\\r?\\n(?:[a-z_]+ = \"|DEFAULT_CHEZMOI_VERSION=')(?<currentValue>[^'\"\\s]+?)['\"]"
