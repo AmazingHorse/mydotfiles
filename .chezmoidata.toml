@@ -38,7 +38,7 @@ rbw = "1.15.0"
 # renovate: datasource=github-releases depName=bitwarden/clients extractVersion=^cli-v(?<version>.+)$
 bw = "2026.10.0"
 # renovate: datasource=github-releases depName=astral-sh/uv
-uv = "0.13.5"
+uv = "0.13.10"
 # renovate: datasource=github-releases depName=mikefarah/yq
 yq = "4.54.1"
 # renovate: datasource=pypi depName=copier
