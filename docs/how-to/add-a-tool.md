@@ -2,6 +2,13 @@
 
 Step-by-step checklist to introduce a new CLI tool to mydotfiles.
 
+Development toolchains are Linux/WSL-only — do not add Windows install paths
+for them. If a dev tool has no viable prebuilt binary (e.g. PHP, which the
+mise/asdf plugin builds from source), install it in
+`.chezmoiscripts/run_onchange_after_install-packages.sh.tmpl` via apt
+(e.g. `packages.sury.org` for PHP) instead of mise, and pin the track in
+`.chezmoidata.toml`.
+
 ## 1. Check if the tool is supported by mise / aqua
 Mise supports `aqua:`, `github:`, `npm:`, `cargo:`, and `go:` backends.
 Search the aqua registry:

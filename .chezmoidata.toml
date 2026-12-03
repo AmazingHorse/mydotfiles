@@ -15,6 +15,7 @@ profile = "workstation"
 infra = true
 containers = true
 rust = false
+php = true
 
 [features]
 # omp session worktrees (worktree.onStart=create): moved to a separate project
@@ -49,6 +50,9 @@ python = "3.12"
 node = "24"
 # Bun runtime for omp, via mise global.
 bun = "1.3"
+# PHP minor track for the Linux apt toolset (packages.sury.org / DEB.SURY.ORG).
+# Drives php<major.minor>-* package names; patch floats like other apt installs.
+php = "8.4"
 # renovate: datasource=npm depName=@oh-my-pi/pi-coding-agent
 omp = "18.13.2"
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide

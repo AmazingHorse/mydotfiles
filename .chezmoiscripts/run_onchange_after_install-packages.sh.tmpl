@@ -7,6 +7,7 @@ preferred_git_version='{{ .packages.git }}'
 minimum_git_version='{{ .packages.git_minimum }}'
 preferred_mise_version='{{ .packages.mise }}'
 preferred_nerd_fonts_version='{{ .packages.nerd_fonts }}'
+preferred_php_version='{{ .packages.php }}'
 # mise global config hash: {{ includeTemplate "dot_config/mise/config.toml.tmpl" . | sha256sum }}
 {{ $isWsl := eq (includeTemplate "is-wsl" . | trim) "true" -}}
 
@@ -41,8 +42,15 @@ get_git_installed_semver() {
     fi
 }
 
+git_core_ppa_configured() {
+    local policy_output
+    policy_output="$(apt-cache policy git 2>/dev/null || true)"
+    [[ "${policy_output}" == *'ppa.launchpadcontent.net/git-core/ppa'* ||
+        "${policy_output}" == *'ppa.launchpad.net/git-core/ppa'* ]]
+}
+
 ensure_git_core_ppa() {
-    if apt-cache policy git 2>/dev/null | grep -q 'ppa.launchpadcontent.net/git-core/ppa\|ppa.launchpad.net/git-core/ppa'; then
+    if git_core_ppa_configured; then
         return 0
     fi
 
@@ -66,7 +74,7 @@ ensure_modern_git() {
 
     if [ -n "${installed_semver}" ] &&
         version_ge "${installed_semver}" "${minimum_git_version}" &&
-        ! apt-cache policy git 2>/dev/null | grep -q 'ppa.launchpadcontent.net/git-core/ppa\|ppa.launchpad.net/git-core/ppa'; then
+        ! git_core_ppa_configured; then
         echo "Git ${installed_semver} already satisfies minimum ${minimum_git_version}; upgrading via git-core PPA when available."
     fi
 
@@ -85,6 +93,91 @@ ensure_modern_git() {
     else
         echo "Git installed at ${installed_semver} (preferred ${preferred_git_version} is not published for this Ubuntu release; minimum ${minimum_git_version} satisfied)."
     fi
+}
+
+php_package_candidate_available() {
+    local policy_output
+    policy_output="$(apt-cache policy "php${preferred_php_version}-cli" 2>/dev/null || true)"
+    [[ "${policy_output}" =~ Candidate:\ [0-9] ]]
+}
+
+ensure_php_repository() {
+    if php_package_candidate_available; then
+        return 0
+    fi
+
+    # Refresh once first: a stale or partial index can mask an already-configured repo.
+    sudo apt-get update
+    if php_package_candidate_available; then
+        return 0
+    fi
+
+    local version_codename
+    version_codename="$(sed -n 's/^VERSION_CODENAME=//p' /etc/os-release 2>/dev/null | tr -d '"')"
+    if [ -z "${version_codename}" ]; then
+        echo "Cannot determine the OS codename needed for the packages.sury.org PHP repository." >&2
+        exit 1
+    fi
+
+    # ppa:ondrej/php is frozen; DEB.SURY.ORG hosts Ubuntu + Debian packages now.
+    echo "Adding packages.sury.org PHP repository (${version_codename}) for PHP ${preferred_php_version}"
+    sudo apt-get install -y ca-certificates curl
+    if ! dpkg -s debsuryorg-archive-keyring >/dev/null 2>&1; then
+        local keyring_path="${cache_directory}/debsuryorg-archive-keyring.deb"
+        download_with_retries "${keyring_path}" \
+            'https://packages.sury.org/debsuryorg-archive-keyring.deb'
+        sudo dpkg -i "${keyring_path}"
+    fi
+
+    sudo rm -f /etc/apt/sources.list.d/php.list
+    printf 'Types: deb\nURIs: https://packages.sury.org/php/\nSuites: %s\nComponents: main\nSigned-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg\n' \
+        "${version_codename}" | sudo tee /etc/apt/sources.list.d/php.sources >/dev/null
+
+    sudo apt-get update
+
+    if ! php_package_candidate_available; then
+        apt-cache policy "php${preferred_php_version}-cli" >&2 || true
+        echo "php${preferred_php_version}-cli is still unavailable after adding packages.sury.org." >&2
+        exit 1
+    fi
+}
+
+ensure_php_toolset() {
+    if dpkg -s "php${preferred_php_version}-cli" >/dev/null 2>&1; then
+        echo "PHP ${preferred_php_version} CLI already installed"
+    else
+        ensure_php_repository
+    fi
+
+    sudo apt-get install -y \
+        "php${preferred_php_version}-cli" \
+        "php${preferred_php_version}-common" \
+        "php${preferred_php_version}-bcmath" \
+        "php${preferred_php_version}-curl" \
+        "php${preferred_php_version}-gd" \
+        "php${preferred_php_version}-intl" \
+        "php${preferred_php_version}-mbstring" \
+        "php${preferred_php_version}-opcache" \
+        "php${preferred_php_version}-readline" \
+        "php${preferred_php_version}-sqlite3" \
+        "php${preferred_php_version}-xml" \
+        "php${preferred_php_version}-zip" \
+        "php${preferred_php_version}-dev" \
+        php-pear \
+        composer
+
+    if command -v update-alternatives >/dev/null 2>&1 && [ -x "/usr/bin/php${preferred_php_version}" ]; then
+        sudo update-alternatives --set php "/usr/bin/php${preferred_php_version}"
+    fi
+
+    local installed_php_version
+    installed_php_version="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null || true)"
+    if [ "${installed_php_version}" != "${preferred_php_version}" ]; then
+        echo "PHP install finished, but 'php' resolves to '${installed_php_version:-unknown}' (expected '${preferred_php_version}')" >&2
+        exit 1
+    fi
+
+    echo "PHP ${installed_php_version} installed (composer + pecl available)"
 }
 
 download_with_retries() {
@@ -374,6 +467,9 @@ fi
 ensure_modern_git
 ensure_pinned_oh_my_posh
 ensure_pinned_cli_tools
+{{ if .toolsets.php -}}
+ensure_php_toolset
+{{ end -}}
 {{ if ne .profile "server" -}}
 ensure_agy
 ensure_pinned_nerd_fonts "${preferred_nerd_fonts_version}"

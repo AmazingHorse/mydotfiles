@@ -43,9 +43,18 @@
 {{- else if and (eq $profile "workstation") (not $isEphemeral) -}}
 {{-   $toolsetRust = promptBoolOnce $toolsets "rust" "Rust toolchain" false -}}
 {{- end -}}
+{{- $toolsetPhp := false -}}
+{{- if hasKey $toolsets "php" -}}
+{{-   $toolsetPhp = get $toolsets "php" -}}
+{{- else if hasKey . "toolset_php" -}}
+{{-   $toolsetPhp = get . "toolset_php" -}}
+{{- else if $workstationToolsets -}}
+{{-   $toolsetPhp = promptBoolOnce $toolsets "php" "PHP toolchain (apt + packages.sury.org)" true -}}
+{{- end -}}
 {{- if not $isLinux -}}
 {{-   $toolsetInfra = false -}}
 {{-   $toolsetContainers = false -}}
+{{-   $toolsetPhp = false -}}
 {{- end -}}
 
 umask = 0o022
@@ -59,3 +68,4 @@ profile = {{ $profile | quote }}
 infra = {{ $toolsetInfra }}
 containers = {{ $toolsetContainers }}
 rust = {{ $toolsetRust }}
+php = {{ $toolsetPhp }}
