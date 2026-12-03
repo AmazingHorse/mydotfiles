@@ -33,3 +33,22 @@ Examples:
 ## Pull Request Process
 1. Verify all tests pass locally: `just test`.
 2. Ensure PR template checkboxes are completed.
+
+## Renovate
+
+Self-hosted via `.github/workflows/renovate.yml` (every 4h +
+`workflow_dispatch`), configured in `.github/renovate.json`:
+
+- All non-major bumps are grouped into a single `renovate/all-minor-patch`
+  PR and automerge once CI is green; majors get individual manual PRs.
+- `main` requires the "Syntax, Templates, and Linter Checks" status check
+  (branch protection) so platform automerge can engage.
+- Track pending/queued updates in the **Dependency Dashboard** issue;
+  checkboxes force-create rate-limited PRs.
+
+**Manual step — `RENOVATE_TOKEN` secret (required for automerge):** PRs
+authored by `GITHUB_TOKEN` never trigger `pull_request` workflows, so the
+required check would never run and auto-merge never fires. Create a PAT
+(classic `repo` scope, or fine-grained with Contents + Pull requests
+read/write on this repo) and add it as the `RENOVATE_TOKEN` repository
+secret. Until then, dependency PRs merge manually.
