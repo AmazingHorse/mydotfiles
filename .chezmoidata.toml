@@ -24,23 +24,23 @@ omp_session_worktrees = false
 
 [packages]
 # renovate: datasource=github-releases depName=JanDeDobbeleer/oh-my-posh
-oh_my_posh = "24.8.0"
+oh_my_posh = "24.19.0"
 # renovate: datasource=github-releases depName=twpayne/chezmoi
-chezmoi = "2.71.1"
+chezmoi = "2.74.2"
 # renovate: datasource=github-releases depName=jdx/mise
-mise = "2026.7.18"
+mise = "2026.11.14"
 # renovate: datasource=github-releases depName=casey/just
-just = "1.58.0"
+just = "1.59.0"
 # renovate: datasource=github-releases depName=jdx/fnox
-fnox = "1.45.0"
+fnox = "1.50.0"
 # renovate: datasource=github-releases depName=doy/rbw
 rbw = "1.15.0"
 # renovate: datasource=github-releases depName=bitwarden/clients extractVersion=^cli-v(?<version>.+)$
-bw = "2026.10.0"
+bw = "2026.11.1"
 # renovate: datasource=github-releases depName=astral-sh/uv
-uv = "0.13.5"
+uv = "0.13.10"
 # renovate: datasource=github-releases depName=mikefarah/yq
-yq = "4.54.1"
+yq = "4.54.3"
 # renovate: datasource=pypi depName=copier
 copier = "9.19.1"
 # Default language toolchain for project scaffolding (Flipper/ufbt, etc.
@@ -54,19 +54,19 @@ bun = "1.3"
 # Drives php<major.minor>-* package names; patch floats like other apt installs.
 php = "8.4"
 # renovate: datasource=npm depName=@oh-my-pi/pi-coding-agent
-omp = "18.13.2"
+omp = "18.22.2"
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide
 zoxide = "0.10.0"
 # renovate: datasource=github-releases depName=BurntSushi/ripgrep
 ripgrep = "15.2.0"
 # renovate: datasource=github-releases depName=sharkdp/fd
-fd = "10.4.2"
+fd = "10.5.2"
 # renovate: datasource=github-releases depName=dandavison/delta
-git_delta = "0.19.2"
+git_delta = "0.22.0"
 # renovate: datasource=github-releases depName=max-sixty/worktrunk
-worktrunk = "0.81.0"
+worktrunk = "0.83.0"
 # renovate: datasource=github-releases depName=cli/cli
-gh = "2.104.0"
+gh = "2.106.0"
 # renovate: datasource=github-releases depName=neovim/neovim
 neovim = "0.12.6"
 # Preferred Git across platforms (Windows winget + newer Ubuntu PPAs).
@@ -75,28 +75,28 @@ neovim = "0.12.6"
 git = "2.54.0"
 git_minimum = "2.35.0"
 # renovate: datasource=github-releases depName=ryanoasis/nerd-fonts
-nerd_fonts = "3.3.0"
+nerd_fonts = "3.5.1"
 
 # Toolset pins (optional tools)
 # renovate: datasource=github-releases depName=betterleaks/betterleaks
-betterleaks = "1.9.0"
+betterleaks = "1.10.1"
 # renovate: datasource=github-releases depName=opentofu/opentofu
-opentofu = "1.9.0"
+opentofu = "1.13.10"
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-kubectl = "1.32.0"
+kubectl = "1.37.3"
 # renovate: datasource=github-releases depName=helm/helm
-helm = "3.17.0"
+helm = "3.22.1"
 # renovate: datasource=github-releases depName=derailed/k9s
 k9s = "0.40.5"
 # renovate: datasource=github-releases depName=getsops/sops
-sops = "3.9.4"
+sops = "3.13.3"
 # renovate: datasource=github-releases depName=FiloSottile/age
-age = "1.2.1"
+age = "1.3.2"
 # aws-cli publishes tags only (no GitHub releases); binaries come from AWS.
 # renovate: datasource=github-tags depName=aws/aws-cli
 awscli = "2.42.4"
 # renovate: datasource=github-releases depName=hadolint/hadolint
-hadolint = "2.12.0"
+hadolint = "2.15.1"
 # renovate: datasource=github-releases depName=wagoodman/dive
 dive = "0.13.1"
 # docker/cli publishes tags only (no GitHub releases).
