@@ -62,7 +62,7 @@ ripgrep = "15.2.0"
 # renovate: datasource=github-releases depName=sharkdp/fd
 fd = "10.5.2"
 # renovate: datasource=github-releases depName=dandavison/delta
-git_delta = "0.22.0"
+git_delta = "0.23.0"
 # renovate: datasource=github-releases depName=max-sixty/worktrunk
 worktrunk = "0.83.0"
 # renovate: datasource=github-releases depName=cli/cli
