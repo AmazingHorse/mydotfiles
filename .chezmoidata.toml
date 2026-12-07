@@ -28,7 +28,7 @@ oh_my_posh = "24.19.0"
 # renovate: datasource=github-releases depName=twpayne/chezmoi
 chezmoi = "2.74.2"
 # renovate: datasource=github-releases depName=jdx/mise
-mise = "2026.11.15"
+mise = "2026.11.16"
 # renovate: datasource=github-releases depName=casey/just
 just = "1.59.0"
 # renovate: datasource=github-releases depName=jdx/fnox
@@ -81,7 +81,7 @@ nerd_fonts = "3.5.1"
 # renovate: datasource=github-releases depName=betterleaks/betterleaks
 betterleaks = "1.10.1"
 # renovate: datasource=github-releases depName=opentofu/opentofu
-opentofu = "1.13.10"
+opentofu = "1.13.11"
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 kubectl = "1.37.3"
 # renovate: datasource=github-releases depName=helm/helm
