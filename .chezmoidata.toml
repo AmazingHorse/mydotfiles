@@ -28,11 +28,11 @@ oh_my_posh = "24.19.0"
 # renovate: datasource=github-releases depName=twpayne/chezmoi
 chezmoi = "2.74.2"
 # renovate: datasource=github-releases depName=jdx/mise
-mise = "2026.12.0"
+mise = "2026.12.1"
 # renovate: datasource=github-releases depName=casey/just
 just = "1.59.0"
 # renovate: datasource=github-releases depName=jdx/fnox
-fnox = "1.50.0"
+fnox = "1.51.0"
 # renovate: datasource=github-releases depName=doy/rbw
 rbw = "1.15.0"
 # renovate: datasource=github-releases depName=bitwarden/clients extractVersion=^cli-v(?<version>.+)$
@@ -94,7 +94,7 @@ sops = "3.13.3"
 age = "1.4.0"
 # aws-cli publishes tags only (no GitHub releases); binaries come from AWS.
 # renovate: datasource=github-tags depName=aws/aws-cli
-awscli = "2.43.1"
+awscli = "2.43.2"
 # renovate: datasource=github-releases depName=hadolint/hadolint
 hadolint = "2.15.1"
 # renovate: datasource=github-releases depName=wagoodman/dive
