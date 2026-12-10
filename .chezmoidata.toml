@@ -28,7 +28,7 @@ oh_my_posh = "24.19.0"
 # renovate: datasource=github-releases depName=twpayne/chezmoi
 chezmoi = "2.74.2"
 # renovate: datasource=github-releases depName=jdx/mise
-mise = "2026.12.1"
+mise = "2026.12.2"
 # renovate: datasource=github-releases depName=casey/just
 just = "1.59.0"
 # renovate: datasource=github-releases depName=jdx/fnox
@@ -56,7 +56,7 @@ php = "8.4"
 # renovate: datasource=npm depName=@oh-my-pi/pi-coding-agent
 omp = "18.22.2"
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide
-zoxide = "0.10.0"
+zoxide = "0.11.0"
 # renovate: datasource=github-releases depName=BurntSushi/ripgrep
 ripgrep = "15.2.0"
 # renovate: datasource=github-releases depName=sharkdp/fd
