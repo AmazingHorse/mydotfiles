@@ -66,7 +66,7 @@ git_delta = "0.23.0"
 # renovate: datasource=github-releases depName=max-sixty/worktrunk
 worktrunk = "0.83.0"
 # renovate: datasource=github-releases depName=cli/cli
-gh = "2.106.0"
+gh = "2.106.1"
 # renovate: datasource=github-releases depName=neovim/neovim
 neovim = "0.12.7"
 # Preferred Git across platforms (Windows winget + newer Ubuntu PPAs).
