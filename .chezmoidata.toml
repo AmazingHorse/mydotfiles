@@ -28,7 +28,7 @@ oh_my_posh = "24.19.0"
 # renovate: datasource=github-releases depName=twpayne/chezmoi
 chezmoi = "2.74.2"
 # renovate: datasource=github-releases depName=jdx/mise
-mise = "2026.12.3"
+mise = "2026.12.4"
 # renovate: datasource=github-releases depName=casey/just
 just = "1.59.0"
 # renovate: datasource=github-releases depName=jdx/fnox
