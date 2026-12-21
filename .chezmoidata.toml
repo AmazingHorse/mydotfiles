@@ -24,7 +24,7 @@ omp_session_worktrees = false
 
 [packages]
 # renovate: datasource=github-releases depName=JanDeDobbeleer/oh-my-posh
-oh_my_posh = "24.19.0"
+oh_my_posh = "33.4.2"
 # renovate: datasource=github-releases depName=twpayne/chezmoi
 chezmoi = "2.74.2"
 # renovate: datasource=github-releases depName=jdx/mise
