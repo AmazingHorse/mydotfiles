@@ -79,7 +79,7 @@ nerd_fonts = "3.5.1"
 
 # Toolset pins (optional tools)
 # renovate: datasource=github-releases depName=betterleaks/betterleaks
-betterleaks = "1.10.1"
+betterleaks = "2.0.3"
 # renovate: datasource=github-releases depName=opentofu/opentofu
 opentofu = "1.13.11"
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
